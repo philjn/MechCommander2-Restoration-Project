@@ -89,17 +89,18 @@ and need the mission editor to be usable — revival plan tracked under
 If you want to build from source:
 
 1. Clone this repo.
-2. Extract `3rdparty.zip` to `3rdparty/` in the repo root.
-3. Follow the detailed steps in [`BUILD-WIN.md`](BUILD-WIN.md) (Visual Studio
-   2022, CMake, x64). Short version:
+2. Install Git LFS, CMake, and Visual Studio 2022 with the C++ desktop workload.
+3. Run the PowerShell setup script from the repo root:
 
-   ```
-   mkdir build64 && cd build64
-   cmake -G "Visual Studio 17 2022" -DCMAKE_PREFIX_PATH="$PWD/../3rdparty" -DCMAKE_LIBRARY_ARCHITECTURE=x64 ..
-   cmake --build . --config Release --target mc2
+   ```powershell
+   .\tools\setup.ps1
    ```
 
-   Build output copies itself to `full_game/mc2.exe` for testing.
+   Setup extracts `3rdparty.zip` into the repo root (the archive already
+   contains `3rdparty/`), installs the shared FFmpeg SDK, and builds the game
+   and resource DLL. Build output copies itself to `full_game/mc2.exe`;
+   setup supplies the runtime DLLs without launching the game.
+   See [`BUILD-WIN.md`](BUILD-WIN.md) for details and manual setup.
 
 Game data (maps, missions, assets) lives in a separate repository:
 [alariq/mc2srcdata](https://github.com/alariq/mc2srcdata). That's where you

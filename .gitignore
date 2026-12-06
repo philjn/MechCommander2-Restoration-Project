@@ -28,6 +28,10 @@ data-orig
 assets
 ABLT
 Tools
+!tools/
+tools/*
+!tools/setup.ps1
+ffmpeg-sdk.zip
 .codelite
 *.session
 *.log

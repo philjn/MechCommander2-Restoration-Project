@@ -1,3 +1,28 @@
+PowerShell setup (recommended)
+=============================
+
+From an existing checkout, run:
+
+```powershell
+.\tools\setup.ps1
+```
+
+Requires Git LFS, CMake, and Visual Studio 2022 with the C++ desktop workload.
+The script uses its own repository root regardless of your current directory;
+it does not clone another checkout. It extracts the bundled dependencies,
+downloads and verifies the shared FFmpeg SDK when needed, then builds `mc2`
+and `mc2res_64` in `build64`. It stops on the first failure and restores your
+original directory. Rerunning setup reuses the installed FFmpeg SDK.
+
+The configure command sets `CMAKE_POLICY_VERSION_MINIMUM=3.5` for CMake 4
+compatibility with the bundled SDL packages. Include
+`"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"` when configuring manually with CMake 4
+in PowerShell (keep the quotes so the value is passed as one argument).
+
+Setup creates `full_game` before building. The build automatically copies
+`mc2.exe` there; setup adds the runtime DLLs. Game data must be supplied
+separately (see **Building data** below). Setup does not launch the game.
+
 Preparing 3rdparties:
 ====================
 
